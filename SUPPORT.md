@@ -1,48 +1,19 @@
-# Support
+# Existing Aria sites
 
-Aria is pre-launch and pre-v1. Community support is welcome, but there is no
-formal support SLA.
+Aria is no longer maintained. Development has ended, and there is no ongoing support or issue triage. If you host your own site, it stays on your infrastructure.
 
-## Where to Get Help
+## Before you shut down an installation
 
-- Join the [Aria Discord](https://discord.gg/QvuG5XZPe) for community support
-  and troubleshooting.
-- Use GitHub issues for reproducible bugs.
-- Use GitHub discussions, if enabled, for questions, ideas, and setup help.
-- Use pull requests for proposed fixes.
+1. **Back up your database and media.** Keep a copy outside the installation you plan to retire. The site ZIP excludes accounts, sessions, provider secrets, revision history, and previous exports.
+2. **[Export your site](https://ariabuilder.io/docs/tutorials/settings/import-export/).** In Studio, go to **Settings → Import & Export → Export**, select **Full site**, and download the ZIP when it’s ready.
+3. **Check what came through.** Open `export/aria-export.json` in the ZIP and compare the page, collection, entry, and media counts with your site. Check drafts and translations separately. By default, individual JSON entry files use the source language and exclude drafts. The Markdown files and combined `export/content/cms.json` can include drafts and scheduled entries. Review both before sharing the ZIP or publishing any of its contents.
+4. **Test the site elsewhere.** Check your key pages, images, links, and redirects before taking the original offline. If your site relies on Aria for logins, forms, or other server features, verify those workflows independently.
 
-Please include:
+## Useful references
 
-- Aria version, commit, or branch.
-- Node version.
-- Operating system and terminal (for example Windows PowerShell or Command
-  Prompt).
-- Runtime mode: `npm run dev`, `npm run dev:edge`, preview, or deployed
-  Cloudflare Worker.
-- Relevant Cloudflare services involved: D1, R2, KV, Queues, Durable Objects,
-  Workers AI, or email.
-- Clear reproduction steps.
-- Logs or screenshots, with secrets removed.
+- [Archived documentation](https://ariabuilder.io/docs/)
+- [Storage and runtimes](https://ariabuilder.io/docs/concepts/storage-and-runtimes/)
+- [Release history](CHANGELOG.md)
+- [Security policy](SECURITY.md)
 
-## Security Issues
-
-Do not report suspected vulnerabilities in public issues. See
-[SECURITY.md](SECURITY.md) for private reporting instructions.
-
-## Pre-v1 Expectations
-
-Before `1.0.0`, breaking changes can happen. Older pre-v1 versions are not
-guaranteed to receive fixes or backports.
-
-For production or customer-facing deployments before v1:
-
-- Keep backups before migrations.
-- Use least-privilege Cloudflare credentials.
-- Rotate secrets after sharing access or changing maintainers.
-- Keep deployments close to the latest release.
-- Review release notes before upgrading.
-
-## Commercial Support
-
-No commercial support plan is published yet. If one becomes available, this
-file will be updated with the official contact path.
+For a fork or a site managed by someone else, contact its maintainer or operator.
