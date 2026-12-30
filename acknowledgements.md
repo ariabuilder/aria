@@ -4,8 +4,6 @@ Aria Builder stands on a lot of open-source work. This page lists the projects w
 code, assets, or designs we include or adapt — and the licenses that come with
 them.
 
-Spot a mistake or a missing credit? Open an issue and we’ll fix it.
-
 Full license texts for bundled assets live in [`licenses/`](licenses/).
 
 ---

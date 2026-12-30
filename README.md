@@ -1,277 +1,52 @@
 <p align="center">
-  <img
-    src=".github/aria-header.webp"
-    alt="Aria Builder"
-    width="100%"
-  >
+  <img src=".github/aria-header.webp" alt="Aria Builder" width="100%">
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0"></a>
-  <a href="https://astro.build"><img src="https://astro.badg.es/v2/built-with-astro/tiny.svg" alt="Built with Astro" height="20"></a>
-  <a href="https://developers.cloudflare.com/workers/"><img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers"></a>
-  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white" alt="Node.js 22+"></a>
-</p>
-<br>
-<p align="center">
-  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/ariabuilder/aria">
-    <img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" width="200">
-  </a>
-</p>
-<br />
-<p align="center"><b>The open-source visual platform for Astro</b>. Build responsive pages, manage content with a complete CMS, define a shared design system, and control technical SEO. Aria includes a built-in AI agent with bring-your-own-key support and MCP for external tools. <b>Full access from day one. No feature tiers. No lock-in</b>.</p>
+> [!IMPORTANT]
+> **Development ended in December 2026.** Aria is no longer maintained. There will be no further releases, bug fixes, or security updates.
 
-<p align="center">
-  <a href="#-quick-start">Quick start</a> ⌁
-  <a href="#-choose-a-runtime">Runtimes</a> ⌁
-  <a href="#-what-aria-includes">Capabilities</a> ⌁
-  <a href="https://ariabuilder.io/docs/">Docs</a> ⌁
-  <a href="#-contributing-and-support">Contributing</a>
-</p>
+## Thank you.
 
----
+I’ve decided to stop working on Aria.
 
-### ✦ Quick start
+If you tried an early build, reported a bug, or took the time to tell me what worked and what didn’t, I really appreciate it. I’m glad I got to share Aria with you.
 
-Deploy Aria to Cloudflare in one click, or run it locally with Node and SQLite.
+I’m leaving the code here for anyone who wants to see how it worked or take it in a different direction.
 
-#### Deploy to Cloudflare
+**Andy Camara**
 
-1. Click the **Deploy to Cloudflare** button above.
-2. Accept the generated resources. Give the two KV namespaces **distinct** titles (e.g. `aria-cache` and `aria-session`) - the automatic deployment cannot prefill those.
-3. Open `/admin` on the live site, create your first administrator, and complete first-launch.
+## Taking your site with you
 
-Details, prerequisites, and manual deploy: [Cloudflare deployment guide](https://ariabuilder.io/docs/deployment/cloudflare/).
+Aria doesn’t lock you in. [Export your Astro site →](https://ariabuilder.io/docs/tutorials/settings/import-export/)
 
-#### Run locally
+In Studio, open **Settings → Import & Export → Export**, choose **Full site**, create the export, and download the ZIP. Keep a separate backup of your database and media. The ZIP leaves out user accounts and revision history. [What to check before switching off Aria](SUPPORT.md).
 
-Requires Node.js `>= 22.18.0` and npm.
+## Inside Aria
 
-```bash
+Aria was a self-hosted website platform built on Astro. Studio managed pages, collections, media, and publishing. Composer let you edit a page visually using the same components and styles that appeared on the published site.
+
+- [Studio and Composer](aria/admin/) · The Vue interface
+- [Astro Actions](aria/actions/) · Server operations and permissions
+- [Storage](aria/lib/storage/) · Local SQLite and Cloudflare storage
+- [Site export](aria/lib/export/) · How Aria turns a site into Astro files
+
+[Project archive](https://ariabuilder.io/) · [Documentation](https://ariabuilder.io/docs/) · [Architecture](https://ariabuilder.io/docs/contributors/architecture/platform/)
+
+## Running a local copy
+
+For a local copy of the final source, use Node.js 22.18.0 or later and npm.
+
+```sh
 git clone https://github.com/ariabuilder/aria.git
 cd aria
-npm install
+npm ci
 npm run dev
 ```
 
-For Cloudflare bindings locally, use `npm run dev:edge`.
+Open [Studio](http://localhost:4321/admin) and follow the setup prompts. See [Working on a fork](CONTRIBUTING.md) for the Cloudflare runtime and test commands.
 
-Open [http://localhost:4321/admin](http://localhost:4321/admin) and finish setup at `/admin`.
+The last GitHub release was [v0.5.9](https://github.com/ariabuilder/aria/releases/tag/v0.5.9). The source on `main` includes [later work](CHANGELOG.md) that never shipped in a release.
 
-#### Optional Cloudflare Analytics
-After you attach a Cloudflare-managed custom domain, you can show zone traffic inside Aria. Setup: [Cloudflare deployment guide](https://ariabuilder.io/docs/deployment/cloudflare/).
+## License
 
-[Local setup](https://ariabuilder.io/docs/getting-started/local-setup/) ·
-[Edge development](https://ariabuilder.io/docs/getting-started/edge-dev/)
-
-<br>
-
-### ✦ Choose a runtime
-
-<table>
-  <thead>
-    <tr>
-      <th width="120"></th>
-      <th>Cloudflare</th>
-      <th>Node&nbsp;+&nbsp;SQLite</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Runs&nbsp;on</strong></td>
-      <td>Workers with D1, KV, R2, Queues, Durable Objects, and optional Workers AI</td>
-      <td>Your PC, VPS, Docker, Railway, or another Node host</td>
-    </tr>
-    <tr>
-      <td><strong>Best&nbsp;for</strong></td>
-      <td>Edge delivery and Cloudflare-native services</td>
-      <td>Local development, self-hosting, and straightforward deployments</td>
-    </tr>
-    <tr>
-      <td><strong>Start&nbsp;with</strong></td>
-      <td><code>npm run dev:edge</code> locally; <code>npm run deploy</code> for production</td>
-      <td><code>npm run dev</code></td>
-    </tr>
-  </tbody>
-</table>
-
-The same Astro project, Astro Actions, and `StorageAdapter` run in both modes.<br>See [storage and runtimes](https://ariabuilder.io/docs/concepts/storage-and-runtimes/)
-for the architecture and trade-offs.
-
-<br>
-
-### ✦ What Aria Builder includes
-
-<table>
-  <thead>
-    <tr>
-      <th width="220">Capability</th>
-      <th>What it enables</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Studio&nbsp;&amp;&nbsp;Composer</strong></td>
-      <td>Edit the real page on a visual canvas, with Inspector controls, responsive viewports, and optimistic updates. <a href="https://ariabuilder.io/docs/tutorials/composer/">Explore Composer →</a></td>
-    </tr>
-    <tr>
-      <td><strong>CMS&nbsp;&amp;&nbsp;collections</strong></td>
-      <td>Define structured content, schemas, templates, relations, drafts, and revisions without a separate CMS product. <a href="https://ariabuilder.io/docs/tutorials/collections/">Explore collections →</a></td>
-    </tr>
-    <tr>
-      <td><strong>Design&nbsp;system&nbsp;&amp;&nbsp;motion</strong></td>
-      <td>Author tokens, semantic classes, fonts, and motion visually; publish only the CSS each page needs. <a href="https://ariabuilder.io/docs/concepts/design-system/">Design system →</a> <a href="https://ariabuilder.io/docs/tutorials/composer/motion/">Motion →</a></td>
-    </tr>
-    <tr>
-      <td><strong>AI&nbsp;Engineer&nbsp;&amp;&nbsp;MCP</strong></td>
-      <td>Plan, create, and publish with an agent and external tools that honor the same role permissions as Studio. <a href="https://ariabuilder.io/docs/creators/agent-and-mcp/">Explore Agent &amp; MCP →</a></td>
-    </tr>
-    <tr>
-      <td><strong>Site&nbsp;API</strong></td>
-      <td>Connect site-local automations through policy-aware REST endpoints for CMS collection and entry workflows. Site API credentials are scoped to the site and use Aria's authorization model.</td>
-    </tr>
-    <tr>
-      <td><strong>Auth&nbsp;&amp;&nbsp;security</strong></td>
-      <td>Use sessions, TOTP, roles, capabilities, audit logging, rate limiting, and login protection built into Aria. <a href="https://ariabuilder.io/docs/creators/auth/">Authentication →</a> <a href="https://ariabuilder.io/docs/tutorials/settings/security/">Security →</a></td>
-    </tr>
-    <tr>
-      <td><strong>Email</strong></td>
-      <td>Send password resets and transactional messages through Cloudflare Email, SMTP, or a local preview sink. <a href="https://ariabuilder.io/docs/creators/email/">Explore email →</a></td>
-    </tr>
-    <tr>
-      <td><strong>SEO&nbsp;&amp;&nbsp;publishing</strong></td>
-      <td>Publish with sitemaps, feeds, redirects, JSON-LD, crawler guidance, and site-health tools. <a href="https://ariabuilder.io/docs/tutorials/settings/seo/">SEO →</a> <a href="https://ariabuilder.io/docs/creators/publishing/">Publishing →</a></td>
-    </tr>
-    <tr>
-      <td><strong>Runtime&nbsp;&amp;&nbsp;storage</strong></td>
-      <td>Keep code portable while choosing SQLite locally or Cloudflare D1, KV, and R2 at the edge. <a href="https://ariabuilder.io/docs/concepts/storage-and-runtimes/">Storage and runtimes →</a></td>
-    </tr>
-    <tr>
-      <td><strong>Ownership&nbsp;&amp;&nbsp;export</strong></td>
-      <td>Download a clean Astro project, including your pages, components, design system, and CMS data. <a href="https://ariabuilder.io/docs/deployment/export-and-import/">Export and import →</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<br>
-
-### ✦ Why Aria exists
-
-The job has not changed: ship a site, manage content, and iterate on design.<br>Aria Builder combines visual editing with an Astro codebase and a runtime you control.
-
-<table>
-  <thead>
-    <tr>
-      <th width="120"></th>
-      <th>The&nbsp;old&nbsp;way</th>
-      <th>Aria</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Foundation</strong></td>
-      <td>Theme and plugin layers across several products</td>
-      <td>One Astro project with Studio, content, design, and publishing</td>
-    </tr>
-    <tr>
-      <td><strong>Content</strong></td>
-      <td>A posts table plus add-ons</td>
-      <td>Structured collections with schemas and visual templates</td>
-    </tr>
-    <tr>
-      <td><strong>Design</strong></td>
-      <td>Theme options that drift</td>
-      <td>A canonical design system shared by previews, publishing, and export</td>
-    </tr>
-    <tr>
-      <td><strong>AI</strong></td>
-      <td>A disconnected chat sidebar</td>
-      <td>An agent and MCP server with the same capabilities as a user</td>
-    </tr>
-    <tr>
-      <td><strong>Ownership</strong></td>
-      <td>Hosting and export restrictions</td>
-      <td>A project you can run, deploy, and export yourself</td>
-    </tr>
-  </tbody>
-</table>
-
-<br>
-
-### ✦ Ownership and architecture
-
-Aria separates code deployment, schema migrations, and content promotion.<br>A builder update does not overwrite live pages or settings unless you
-explicitly promote content.
-
-The Studio export creates a clean Astro project you can take elsewhere. For
-deployment, media storage, content promotion, and environment configuration,
-use the [Cloudflare deployment guide](https://ariabuilder.io/docs/deployment/cloudflare/),
-[content-sync guide](https://ariabuilder.io/docs/deployment/content-sync/), and
-[environment-variable reference](https://ariabuilder.io/docs/reference/environment-variables/).
-
-Technical details for contributors, including the generated inline-SVG icon
-pipeline, are documented in the [platform architecture](https://ariabuilder.io/docs/contributors/architecture/platform/).
-
-<br>
-
-### ✦ Status and roadmap
-
-Aria is pre-launch and under active development.
-
-Webhook automation, third-party OAuth, Figma integration, and plugins
-are not currently available and are currently being developed.
-
-See [ROADMAP.md](ROADMAP.md) for publicly planned work.
-
-<br>
-
-### ✦ Documentation
-
-Start with [Aria docs](https://ariabuilder.io/docs/) for setup,
-deployment, Studio workflows, and contributor architecture.
-
-Documentation will be expanded on as we progress with development. Expect full step by step guides, video tutorials, and more.
-
-<table>
-  <thead>
-    <tr>
-      <th width="160">Resource</th>
-      <th>What it covers</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="https://ariabuilder.io/docs/deployment/cloudflare/">Deployment</a></td>
-      <td>Cloudflare setup, migrations, bindings, and content after deploy</td>
-    </tr>
-    <tr>
-      <td><a href="https://ariabuilder.io/docs/contributors/">Architecture</a></td>
-      <td>Platform boundaries and extension points</td>
-    </tr>
-    <tr>
-      <td><a href="SECURITY.md">SECURITY.md</a></td>
-      <td>Private vulnerability reporting</td>
-    </tr>
-    <tr>
-      <td><a href="TRADEMARKS.md">TRADEMARKS.md</a></td>
-      <td>Name, logo, and fork-branding rules</td>
-    </tr>
-  </tbody>
-</table>
-
-<br>
-
-### ✦ Contributing and support
-
-Contributions are welcome.
-Read [CONTRIBUTING.md](CONTRIBUTING.md), review the
-[contributor documentation](https://ariabuilder.io/docs/contributors/), and
-open an issue before substantial architectural changes. Support expectations
-are in [SUPPORT.md](SUPPORT.md).
-
-Bundled front-end asset notices, including Outfit under the SIL OFL 1.1, are
-listed in [Acknowledgements](acknowledgements.md).
-
-**Built for creators.**
-
-Apache-2.0 | See [LICENSE](LICENSE) | [Trademarks](TRADEMARKS.md) | [Acknowledgements](acknowledgements.md)
+[Apache 2.0](LICENSE) · [Trademarks](TRADEMARKS.md) · [Acknowledgements](acknowledgements.md) · [Security policy](SECURITY.md)

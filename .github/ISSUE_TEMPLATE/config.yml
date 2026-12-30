@@ -1,5 +1,11 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
-  - name: Security vulnerability
-    url: https://github.com/ariabuilder/aria/security/advisories/new
-    about: Report suspected vulnerabilities privately. If private reporting is unavailable, see SECURITY.md.
+  - name: Aria Builder archive
+    url: https://ariabuilder.io/
+    about: Development has ended. The original project no longer reviews bug reports or feature requests.
+  - name: Export your site
+    url: https://ariabuilder.io/docs/tutorials/settings/import-export/
+    about: Download your site from the Import & Export panel in Studio.
+  - name: Security policy
+    url: https://github.com/ariabuilder/aria/blob/main/SECURITY.md
+    about: Read the security policy before sharing sensitive information.

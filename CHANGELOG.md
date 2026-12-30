@@ -1,36 +1,19 @@
 # Changelog
 
-All notable changes to Aria will be documented here.
+## December 2026 · End of development
 
-This project is pre-v1. Breaking changes may happen in minor releases until
-`1.0.0`.
+Aria Builder is no longer maintained. [A note from Andy](https://ariabuilder.io/) · [Export your site](https://ariabuilder.io/docs/tutorials/settings/import-export/)
 
-The format follows a simple human-readable structure:
+## Final source changes · Unreleased
 
-- `Added` for new features.
-- `Changed` for behavior changes.
-- `Deprecated` for features that will be removed later.
-- `Removed` for removed features.
-- `Fixed` for bug fixes.
-- `Security` for vulnerability fixes or hardening work.
+[15 commits after v0.5.9](https://github.com/ariabuilder/aria/compare/v0.5.9...cbcabe91545fd951a0a9c7355662b8084312dd8d) landed through August 3, 2026. The package version in the source stayed at `0.5.9`.
 
-## Unreleased
+- Started the second rendering pipeline, including shared document generation, normalization, and checks for differences between render paths.
+- Updated layer ordering and selection, collection publishing settings, global spacing controls, and the Studio activity timeline.
+- Made draft saves and publishing atomic. Fixed public icon rendering and improved Cloudflare compatibility for UnoCSS and server rendering.
+- Added database migrations for [published dependency versions](aria/migrations/0008_published_dependency_pins.sql) and [Studio presence sessions](aria/migrations/0009_studio_presence_sessions.sql).
 
-### Added
-
-- Nothing yet.
-
-### Changed
-
-- Nothing yet.
-
-### Fixed
-
-- Nothing yet.
-
-### Security
-
-- Nothing yet.
+The last [GitHub release](https://github.com/ariabuilder/aria/releases/tag/v0.5.9) was **v0.5.9**. The last version published to [npm](https://www.npmjs.com/package/@ariabuilder/aria) was **0.5.8**. Neither includes the changes above.
 
 ## 0.5.9
 
